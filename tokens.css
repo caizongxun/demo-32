@@ -1,0 +1,69 @@
+/* ==========================================================================
+   SOLENE HAIR ATELIER — 3-Layer Salon Design Tokens
+   Typography: Spectral (soft French editorial serif) + Outfit (clean sans)
+   ========================================================================== */
+
+:root,
+[data-theme="travertine-silk"] {
+  --bg: #F6F3EE;
+  --surface: #FFFFFF;
+  --surface-soft: #EBE5DC;
+  --ink: #22201D;
+  --ink-muted: #58524B;
+  --ink-subtle: #6C655D;
+  --accent: #7E5C48;
+  --accent-hover: #654736;
+  --accent-soft: #EFE4DC;
+  --accent-on: #FFFFFF;
+  --secondary: #5E6E64;
+  --border: #DFD8CC;
+  --border-strong: #C6BCAD;
+  --shadow-soft: 0 12px 28px rgba(34, 32, 29, 0.06);
+  --focus-ring: 2px solid #7E5C48;
+}
+
+[data-theme="almond-blush"] {
+  --bg: #F9F4F1;
+  --surface: #FFFDFB;
+  --surface-soft: #EFE6E0;
+  --ink: #28211F;
+  --ink-muted: #5E514D;
+  --ink-subtle: #73645F;
+  --accent: #9A5D52;
+  --accent-hover: #7F493F;
+  --accent-soft: #F5E5E1;
+  --accent-on: #FFFFFF;
+  --secondary: #6C665E;
+  --border: #E5D9D2;
+  --border-strong: #CCBBAE;
+  --shadow-soft: 0 12px 28px rgba(40, 33, 31, 0.07);
+  --focus-ring: 2px solid #9A5D52;
+}
+
+[data-theme="espresso-velvet"] {
+  --bg: #171514;
+  --surface: #211E1C;
+  --surface-soft: #2B2724;
+  --ink: #F3EEE8;
+  --ink-muted: #C4BBB2;
+  --ink-subtle: #A69C92;
+  --accent: #D9AD8E;
+  --accent-hover: #E5BFA4;
+  --accent-soft: #352922;
+  --accent-on: #171514;
+  --secondary: #A4B5AA;
+  --border: #35302C;
+  --border-strong: #4D4640;
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --focus-ring: 2px solid #D9AD8E;
+}
+
+:root {
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --container-max: 1220px;
+}

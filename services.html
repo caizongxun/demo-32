@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="travertine-silk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu & Session Estimator — Solene Hair Atelier</title>
+  <meta name="description" content="Solene Hair Atelier — contemporary dry cutting, botanical gloss color, and warm scalp sanctuary in Antwerp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("sh_theme_v1");
+        if (saved === "travertine-silk" || saved === "almond-blush" || saved === "espresso-velvet") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="sh-header">
+    <div class="sh-container sh-header-inner">
+      <a href="index.html" class="sh-brand"><span class="sh-brand-dot" aria-hidden="true"></span>Sol&egrave;ne Atelier</a>
+
+      <nav class="sh-nav" aria-label="Primary navigation">
+        <a href="index.html" class="sh-nav-link">Atelier</a><a href="services.html" class="sh-nav-link is-active" aria-current="page">Menu & Estimator</a><a href="booking.html" class="sh-nav-link">Stylists & Booking</a>
+      </nav>
+
+      <div class="sh-header-right">
+        <div class="sh-theme-group" role="group" aria-label="Color theme">
+          <button type="button" class="sh-theme-btn" data-theme-choice="travertine-silk" aria-pressed="true">
+            <span class="sh-swatch sh-swatch-travertine" aria-hidden="true"></span>
+            Travertine
+          </button>
+          <button type="button" class="sh-theme-btn" data-theme-choice="almond-blush" aria-pressed="false">
+            <span class="sh-swatch sh-swatch-almond" aria-hidden="true"></span>
+            Almond
+          </button>
+          <button type="button" class="sh-theme-btn" data-theme-choice="espresso-velvet" aria-pressed="false">
+            <span class="sh-swatch sh-swatch-espresso" aria-hidden="true"></span>
+            Espresso
+          </button>
+        </div>
+        <button type="button" id="sh-menu-btn" class="sh-menu-btn" aria-expanded="false" aria-controls="sh-mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div id="sh-mobile-drawer" class="sh-mobile-drawer">
+      <nav class="sh-mobile-links" aria-label="Mobile navigation">
+        <a href="index.html" class="sh-nav-link">Atelier</a><a href="services.html" class="sh-nav-link is-active" aria-current="page">Menu & Estimator</a><a href="booking.html" class="sh-nav-link">Stylists & Booking</a>
+      </nav>
+      <div class="sh-mobile-themes" role="group" aria-label="Mobile color theme">
+        <button type="button" class="sh-theme-btn" data-theme-choice="travertine-silk" aria-pressed="true">
+          <span class="sh-swatch sh-swatch-travertine" aria-hidden="true"></span>
+          Travertine
+        </button>
+        <button type="button" class="sh-theme-btn" data-theme-choice="almond-blush" aria-pressed="false">
+          <span class="sh-swatch sh-swatch-almond" aria-hidden="true"></span>
+          Almond
+        </button>
+        <button type="button" class="sh-theme-btn" data-theme-choice="espresso-velvet" aria-pressed="false">
+          <span class="sh-swatch sh-swatch-espresso" aria-hidden="true"></span>
+          Espresso
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="sh-section" aria-labelledby="sh-menu-heading">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div>
+            <p class="sh-eyebrow">Transparent Pricing</p>
+            <h1 id="sh-menu-heading" class="sh-section-title">Salon Service Menu</h1>
+          </div>
+          <div class="sh-pill-row" role="group" aria-label="Filter salon services">
+            <button type="button" class="sh-pill" data-menu-filter="all" aria-pressed="true">All Services</button>
+            <button type="button" class="sh-pill" data-menu-filter="cut" aria-pressed="false">Cut &amp; Styling</button>
+            <button type="button" class="sh-pill" data-menu-filter="color" aria-pressed="false">Color &amp; Gloss</button>
+            <button type="button" class="sh-pill" data-menu-filter="scalp" aria-pressed="false">Scalp &amp; Repair</button>
+          </div>
+        </div>
+
+        <div class="sh-menu-list">
+          <article class="sh-menu-item" data-menu-item data-cat="cut">
+            <div>
+              <h3>Precision Dry Cut &amp; Blowout</h3>
+              <p>Consultation, dry architectural shaping, botanical wash ritual, and natural movement finish.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>from $95</strong><span>60 mins</span></div>
+          </article>
+          <article class="sh-menu-item" data-menu-item data-cat="color">
+            <div>
+              <h3>Dimensional Balayage &amp; Gloss</h3>
+              <p>Hand-painted sun-lit ribbons toned with translucent ammonia-free botanical gloss.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>from $240</strong><span>150 mins</span></div>
+          </article>
+          <article class="sh-menu-item" data-menu-item data-cat="color">
+            <div>
+              <h3>Botanical Root &amp; Gloss Tint</h3>
+              <p>Seamless gray blending or tonal refresh paired with high-shine lipid glaze.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>from $165</strong><span>105 mins</span></div>
+          </article>
+          <article class="sh-menu-item" data-menu-item data-cat="scalp">
+            <div>
+              <h3>Keratin Silk Smoothing</h3>
+              <p>Humidity-resistant botanical smoothing that softens frizz while keeping volume.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>from $280</strong><span>165 mins</span></div>
+          </article>
+          <article class="sh-menu-item" data-menu-item data-cat="scalp">
+            <div>
+              <h3>Rosemary Steam Scalp Therapy</h3>
+              <p>45-minute micro-mist steam, exfoliating clay brush, and acupressure drainage massage.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>$78</strong><span>45 mins</span></div>
+          </article>
+          <article class="sh-menu-item" data-menu-item data-cat="cut">
+            <div>
+              <h3>Editorial Blowout &amp; Silk Waves</h3>
+              <p>Wash ritual followed by round-brush volume or soft undone iron movement.</p>
+            </div>
+            <div class="sh-menu-price tabular"><strong>$68</strong><span>45 mins</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="sh-section sh-section-tinted" aria-labelledby="sh-est-heading">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div>
+            <p class="sh-eyebrow">Interactive Chair-Time Tool</p>
+            <h2 id="sh-est-heading" class="sh-section-title">Session Price &amp; Chair-Time Estimator</h2>
+          </div>
+        </div>
+
+        <div class="sh-est-grid">
+          <div class="sh-card">
+            <div class="sh-field">
+              <span class="sh-label">1. Hair Length &amp; Density</span>
+              <div class="sh-pill-row" role="group" aria-label="Select hair length and density">
+                <button type="button" class="sh-pill" data-est-group="length" data-est-val="short" aria-pressed="false">Short / Crop</button>
+                <button type="button" class="sh-pill" data-est-group="length" data-est-val="shoulder" aria-pressed="true">Shoulder / Lob</button>
+                <button type="button" class="sh-pill" data-est-group="length" data-est-val="long" aria-pressed="false">Long / Below Bust</button>
+                <button type="button" class="sh-pill" data-est-group="length" data-est-val="thick" aria-pressed="false">Extra Thick / Textured</button>
+              </div>
+            </div>
+
+            <div class="sh-field">
+              <span class="sh-label">2. Primary Service</span>
+              <div class="sh-pill-row" role="group" aria-label="Select primary service">
+                <button type="button" class="sh-pill" data-est-group="service" data-est-val="drycut" aria-pressed="false">Precision Dry Cut</button>
+                <button type="button" class="sh-pill" data-est-group="service" data-est-val="balayage" aria-pressed="true">Balayage &amp; Gloss</button>
+                <button type="button" class="sh-pill" data-est-group="service" data-est-val="gloss" aria-pressed="false">Root &amp; Gloss Tint</button>
+                <button type="button" class="sh-pill" data-est-group="service" data-est-val="keratin" aria-pressed="false">Keratin Smoothing</button>
+              </div>
+            </div>
+
+            <div class="sh-field">
+              <span class="sh-label">3. Stylist Tier</span>
+              <div class="sh-pill-row" role="group" aria-label="Select stylist tier">
+                <button type="button" class="sh-pill" data-est-group="tier" data-est-val="senior" aria-pressed="false">Senior Stylist</button>
+                <button type="button" class="sh-pill" data-est-group="tier" data-est-val="director" aria-pressed="true">Art Director</button>
+                <button type="button" class="sh-pill" data-est-group="tier" data-est-val="founder" aria-pressed="false">Master Founder</button>
+              </div>
+            </div>
+
+            <div class="sh-field" style="margin-bottom:0;">
+              <span class="sh-label">4. Add Chair Rituals</span>
+              <div class="sh-addon-grid" role="group" aria-label="Optional chair rituals">
+                <button type="button" class="sh-addon-btn" data-ritual="steam" aria-pressed="true">
+                  <strong>Scalp Steam</strong>
+                  <span class="tabular">+$38 &middot; 20m</span>
+                </button>
+                <button type="button" class="sh-addon-btn" data-ritual="bond" aria-pressed="false">
+                  <strong>Bond-Builder</strong>
+                  <span class="tabular">+$45 &middot; 15m</span>
+                </button>
+                <button type="button" class="sh-addon-btn" data-ritual="waves" aria-pressed="false">
+                  <strong>Silk Waves</strong>
+                  <span class="tabular">+$30 &middot; 15m</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sh-card" aria-live="polite">
+            <div class="sh-summary-head">
+              <div>
+                <p class="sh-eyebrow" style="margin-bottom:4px;">Estimated Session</p>
+                <strong id="sh-est-title">Dimensional Balayage &amp; Gloss</strong>
+              </div>
+              <span id="sh-est-price" class="sh-summary-total tabular">$370</span>
+            </div>
+
+            <dl class="sh-spec-grid tabular">
+              <div>
+                <dt>Total Chair Time</dt>
+                <dd id="sh-est-time">2 hrs 50 mins</dd>
+              </div>
+              <div>
+                <dt>Refresh Cadence</dt>
+                <dd id="sh-est-cadence">Every 10-14 weeks</dd>
+              </div>
+              <div style="grid-column:1 / -1;">
+                <dt>Recommended Home Care</dt>
+                <dd id="sh-est-care">Color Shield Mask + Rosemary Elixir</dd>
+              </div>
+            </dl>
+
+            <button type="button" id="sh-carry-booking" class="sh-btn sh-btn-primary" style="width:100%;">Carry Session to Booking &rarr;</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="sh-footer">
+    <div class="sh-container sh-footer-inner">
+      <div>
+        &copy; <span data-year>2026</span> <strong>Sol&egrave;ne Hair Atelier</strong> &middot; Rue des Peintres 18, Antwerp &middot; desk@soleneatelier.example
+      </div>
+      <div class="sh-footer-links">
+        <a href="index.html">Atelier</a><a href="services.html">Menu &amp; Estimator</a><a href="booking.html">Booking</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

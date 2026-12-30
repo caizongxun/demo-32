@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="travertine-silk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylists & Chair Booking — Solene Hair Atelier</title>
+  <meta name="description" content="Solene Hair Atelier — contemporary dry cutting, botanical gloss color, and warm scalp sanctuary in Antwerp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("sh_theme_v1");
+        if (saved === "travertine-silk" || saved === "almond-blush" || saved === "espresso-velvet") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="sh-header">
+    <div class="sh-container sh-header-inner">
+      <a href="index.html" class="sh-brand"><span class="sh-brand-dot" aria-hidden="true"></span>Sol&egrave;ne Atelier</a>
+
+      <nav class="sh-nav" aria-label="Primary navigation">
+        <a href="index.html" class="sh-nav-link">Atelier</a><a href="services.html" class="sh-nav-link">Menu & Estimator</a><a href="booking.html" class="sh-nav-link is-active" aria-current="page">Stylists & Booking</a>
+      </nav>
+
+      <div class="sh-header-right">
+        <div class="sh-theme-group" role="group" aria-label="Color theme">
+          <button type="button" class="sh-theme-btn" data-theme-choice="travertine-silk" aria-pressed="true">
+            <span class="sh-swatch sh-swatch-travertine" aria-hidden="true"></span>
+            Travertine
+          </button>
+          <button type="button" class="sh-theme-btn" data-theme-choice="almond-blush" aria-pressed="false">
+            <span class="sh-swatch sh-swatch-almond" aria-hidden="true"></span>
+            Almond
+          </button>
+          <button type="button" class="sh-theme-btn" data-theme-choice="espresso-velvet" aria-pressed="false">
+            <span class="sh-swatch sh-swatch-espresso" aria-hidden="true"></span>
+            Espresso
+          </button>
+        </div>
+        <button type="button" id="sh-menu-btn" class="sh-menu-btn" aria-expanded="false" aria-controls="sh-mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div id="sh-mobile-drawer" class="sh-mobile-drawer">
+      <nav class="sh-mobile-links" aria-label="Mobile navigation">
+        <a href="index.html" class="sh-nav-link">Atelier</a><a href="services.html" class="sh-nav-link">Menu & Estimator</a><a href="booking.html" class="sh-nav-link is-active" aria-current="page">Stylists & Booking</a>
+      </nav>
+      <div class="sh-mobile-themes" role="group" aria-label="Mobile color theme">
+        <button type="button" class="sh-theme-btn" data-theme-choice="travertine-silk" aria-pressed="true">
+          <span class="sh-swatch sh-swatch-travertine" aria-hidden="true"></span>
+          Travertine
+        </button>
+        <button type="button" class="sh-theme-btn" data-theme-choice="almond-blush" aria-pressed="false">
+          <span class="sh-swatch sh-swatch-almond" aria-hidden="true"></span>
+          Almond
+        </button>
+        <button type="button" class="sh-theme-btn" data-theme-choice="espresso-velvet" aria-pressed="false">
+          <span class="sh-swatch sh-swatch-espresso" aria-hidden="true"></span>
+          Espresso
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="sh-section" aria-labelledby="sh-book-heading">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div>
+            <p class="sh-eyebrow">Antwerp Team &amp; Reservations</p>
+            <h1 id="sh-book-heading" class="sh-section-title">Stylists &amp; Chair Booking</h1>
+          </div>
+        </div>
+
+        <div class="sh-stylist-grid">
+          <article class="sh-stylist-card">
+            <span class="sh-stylist-role">Master Founder</span>
+            <h3>Sol&egrave;ne Laurent</h3>
+            <p>16 years in Paris and Antwerp. Specializes in dry French bobs, soft curtain fringes, and effortless grow-out silhouettes.</p>
+            <button type="button" class="sh-pill" data-pick-stylist="Solene Laurent">Select Sol&egrave;ne</button>
+          </article>
+          <article class="sh-stylist-card">
+            <span class="sh-stylist-role">Color &amp; Gloss Director</span>
+            <h3>Maren De Vries</h3>
+            <p>Specialist in lived-in dimensional balayage, warm honey brunettes, and ammonia-free translucent botanical glosses.</p>
+            <button type="button" class="sh-pill" data-pick-stylist="Maren De Vries">Select Maren</button>
+          </article>
+          <article class="sh-stylist-card">
+            <span class="sh-stylist-role">Senior Stylist &amp; Scalp</span>
+            <h3>Theo Lind</h3>
+            <p>Precision long-layer tailoring, keratin silk smoothing, and restorative rosemary scalp steam therapy.</p>
+            <button type="button" class="sh-pill" data-pick-stylist="Theo Lind">Select Theo</button>
+          </article>
+        </div>
+
+        <div class="sh-card" style="max-width:860px;margin:0 auto;">
+          <div id="sh-pending-banner" class="sh-pending-banner" role="status"></div>
+
+          <form id="sh-booking-form" novalidate>
+            <div class="sh-form-row">
+              <div class="sh-field">
+                <label class="sh-label" for="sh-client-name">Your Name</label>
+                <input id="sh-client-name" type="text" class="sh-input" autocomplete="name" placeholder="e.g. Nora Keller" required>
+              </div>
+              <div class="sh-field">
+                <label class="sh-label" for="sh-client-email">Email Address</label>
+                <input id="sh-client-email" type="email" class="sh-input" autocomplete="email" placeholder="nora@example.com" required>
+              </div>
+            </div>
+
+            <div class="sh-form-row">
+              <div class="sh-field">
+                <label class="sh-label" for="sh-stylist">Preferred Stylist</label>
+                <select id="sh-stylist" class="sh-select">
+                  <option value="Solene Laurent">Solene Laurent (Master Founder)</option>
+                  <option value="Maren De Vries">Maren De Vries (Color &amp; Gloss Director)</option>
+                  <option value="Theo Lind">Theo Lind (Senior Stylist)</option>
+                </select>
+              </div>
+              <div class="sh-field">
+                <label class="sh-label" for="sh-booking-date">Preferred Date</label>
+                <input id="sh-booking-date" type="date" class="sh-input">
+              </div>
+            </div>
+
+            <div class="sh-field">
+              <span class="sh-label">Preferred Chair Window</span>
+              <div class="sh-pill-row tabular" role="group" aria-label="Select appointment time slot">
+                <button type="button" class="sh-pill" data-slot="10:00 AM" aria-pressed="false">10:00 AM</button>
+                <button type="button" class="sh-pill" data-slot="11:30 AM" aria-pressed="true">11:30 AM</button>
+                <button type="button" class="sh-pill" data-slot="2:00 PM" aria-pressed="false">2:00 PM</button>
+                <button type="button" class="sh-pill" data-slot="4:15 PM" aria-pressed="false">4:15 PM</button>
+                <button type="button" class="sh-pill" data-slot="6:00 PM" aria-pressed="false">6:00 PM</button>
+              </div>
+            </div>
+
+            <div class="sh-field">
+              <label class="sh-label" for="sh-booking-notes">Session Details &amp; Hair History</label>
+              <textarea id="sh-booking-notes" class="sh-textarea" placeholder="Share your hair goals or carry an estimate over from Menu & Estimator..." required></textarea>
+            </div>
+
+            <button type="submit" class="sh-btn sh-btn-primary">Request Chair Hold</button>
+            <div id="sh-booking-status" class="sh-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="sh-footer">
+    <div class="sh-container sh-footer-inner">
+      <div>
+        &copy; <span data-year>2026</span> <strong>Sol&egrave;ne Hair Atelier</strong> &middot; Rue des Peintres 18, Antwerp &middot; desk@soleneatelier.example
+      </div>
+      <div class="sh-footer-links">
+        <a href="index.html">Atelier</a><a href="services.html">Menu &amp; Estimator</a><a href="booking.html">Booking</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

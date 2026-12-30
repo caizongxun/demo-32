@@ -1,0 +1,834 @@
+/* ==========================================================================
+   SOLENE HAIR ATELIER — Multi-Page Salon Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  transition: background-color 280ms var(--ease-soft), color 280ms var(--ease-soft);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background-color: var(--accent);
+  color: var(--accent-on);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+.sh-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: clamp(18px, 3.8vw, 44px);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. Shared Multi-Page Header & Mobile Drawer
+   ========================================================================== */
+
+.sh-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 280ms var(--ease-soft), border-color 280ms var(--ease-soft);
+}
+
+.sh-header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.sh-brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sh-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-soft), color 200ms var(--ease-soft), border-color 200ms var(--ease-soft);
+}
+
+.sh-nav-link:hover {
+  color: var(--ink);
+  background-color: var(--surface-soft);
+}
+
+.sh-nav-link[aria-current="page"],
+.sh-nav-link.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.sh-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sh-theme-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.sh-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-soft), color 200ms var(--ease-soft);
+}
+
+.sh-theme-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.sh-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.sh-swatch-travertine { background-color: #7E5C48; }
+.sh-swatch-almond { background-color: #9A5D52; }
+.sh-swatch-espresso { background-color: #171514; }
+
+.sh-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sh-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 14px clamp(18px, 3.8vw, 44px) 22px;
+}
+
+.sh-mobile-drawer.is-open {
+  display: block;
+}
+
+.sh-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sh-mobile-links .sh-nav-link {
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.sh-mobile-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Standalone view switching */
+.sh-view[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   2. Editorial Hero Band + Two-Panel Travertine Mirror Showcase
+   ========================================================================== */
+
+.sh-hero {
+  padding-top: clamp(34px, 5vw, 68px);
+  padding-bottom: clamp(46px, 6vw, 84px);
+}
+
+.sh-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(22px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.sh-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sh-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.5vw, 3.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  animation: shRise 420ms var(--ease-soft) 0ms both;
+}
+
+.sh-hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.sh-hero-side p {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.sh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-soft), color 200ms var(--ease-soft), border-color 200ms var(--ease-soft), transform 180ms var(--ease-soft);
+}
+
+.sh-btn:active {
+  transform: scale(0.98);
+}
+
+.sh-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.sh-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.sh-btn-outline {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.sh-btn-outline:hover {
+  background-color: var(--surface-soft);
+}
+
+.sh-mirror-duo {
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: stretch;
+}
+
+.sh-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sh-frame {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+  flex: 1;
+}
+
+.sh-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  transition: transform 580ms var(--ease-soft);
+}
+
+.sh-frame--tall img {
+  aspect-ratio: 3 / 4;
+}
+
+.sh-figure:hover .sh-frame img {
+  transform: scale(1.025);
+}
+
+.sh-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+@keyframes shRise {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3. Sections, Cards, Rituals & Gallery
+   ========================================================================== */
+
+.sh-section {
+  padding: clamp(50px, 6.5vw, 88px) 0;
+}
+
+.sh-section-tinted {
+  background-color: var(--surface-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(24px, 3.5vw, 38px);
+}
+
+.sh-section-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.sh-rituals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sh-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.8vw, 30px);
+  box-shadow: var(--shadow-soft);
+}
+
+.sh-ritual-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.sh-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.38rem;
+}
+
+.sh-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.sh-gallery-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+/* ==========================================================================
+   4. Services Menu Ledger + Interactive Hair Session Estimator
+   ========================================================================== */
+
+.sh-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sh-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-soft), color 200ms var(--ease-soft), border-color 200ms var(--ease-soft);
+}
+
+.sh-pill[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.sh-menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sh-menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.sh-menu-item.is-hidden {
+  display: none;
+}
+
+.sh-menu-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.24rem;
+}
+
+.sh-menu-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.sh-menu-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sh-menu-price strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.sh-menu-price span {
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+}
+
+/* Estimator Layout */
+.sh-est-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(22px, 3.5vw, 40px);
+  align-items: start;
+}
+
+.sh-field {
+  margin-bottom: 20px;
+}
+
+.sh-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.sh-addon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sh-addon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sh-addon-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.sh-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.sh-summary-total {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.sh-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.sh-spec-grid dt {
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.sh-spec-grid dd {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   5. Stylists Roster & Chair Booking Form
+   ========================================================================== */
+
+.sh-stylist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.sh-stylist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.sh-stylist-role {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sh-pending-banner {
+  display: none;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent);
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+}
+
+.sh-pending-banner.is-shown {
+  display: block;
+}
+
+.sh-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sh-input,
+.sh-select,
+.sh-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.sh-textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.sh-status {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.sh-status.is-error {
+  display: block;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.sh-status.is-success {
+  display: block;
+  background-color: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--secondary);
+}
+
+/* Footer */
+.sh-footer {
+  padding: 34px 0 44px;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.sh-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.sh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sh-footer-links a,
+.sh-footer-links button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints (1440px -> 430 / 390 / 360px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .sh-nav,
+  .sh-header-right .sh-theme-group {
+    display: none;
+  }
+
+  .sh-menu-btn {
+    display: inline-flex;
+  }
+
+  .sh-hero-top,
+  .sh-mirror-duo,
+  .sh-rituals-grid,
+  .sh-gallery-two,
+  .sh-menu-list,
+  .sh-est-grid,
+  .sh-stylist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .sh-addon-grid,
+  .sh-spec-grid,
+  .sh-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sh-actions .sh-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
